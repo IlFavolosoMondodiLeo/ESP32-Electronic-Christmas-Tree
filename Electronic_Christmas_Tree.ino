@@ -19,6 +19,7 @@ const int led_2_6 = 33;
 const int led_1_5 = 32;
 
 void setup() {
+
   pinMode(led_5_1, OUTPUT);
   pinMode(led_5_3, OUTPUT);
   pinMode(led_5_5, OUTPUT);
@@ -39,17 +40,47 @@ void setup() {
 
   pinMode(led_1_5, OUTPUT);
 
-  all_low(0);
+  turn_off_all_leds(0);
 
 }
 
 //  --------------------------------------------------
-//  NAME:         blink
-//  EXAMPLE:      blink(led_1_5, 250, 3);
+//  NAME:         test_leds
+//  EXAMPLE:      test_leds(1000);
+//  DEPENDENCIES: blink_led()
+//  --------------------------------------------------
+
+void test_leds(int ms) {
+  
+  blink_led(led_5_1, ms, 1);
+  blink_led(led_5_3, ms, 1);
+  blink_led(led_5_5, ms, 1);
+  blink_led(led_5_7, ms, 1);
+  blink_led(led_5_9, ms, 1);
+
+  blink_led(led_4_2, ms, 1);
+  blink_led(led_4_4, ms, 1);
+  blink_led(led_4_6, ms, 1);
+  blink_led(led_4_8, ms, 1);
+
+  blink_led(led_3_3, ms, 1);
+  blink_led(led_3_5, ms, 1);
+  blink_led(led_3_7, ms, 1);
+
+  blink_led(led_2_4, ms, 1);
+  blink_led(led_2_6, ms, 1);
+
+  blink_led(led_1_5, ms, 1);
+  
+}
+
+//  --------------------------------------------------
+//  NAME:         blink_led
+//  EXAMPLE:      blink_led(led_1_5, 250, 10);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
-void blink(int pin, int ms, int times) {
+void blink_led(int pin, int ms, int times) {
   for (int i = 0; i < times; i++) {
     digitalWrite(pin, HIGH);
     delay(ms);
@@ -60,7 +91,7 @@ void blink(int pin, int ms, int times) {
 
 //  --------------------------------------------------
 //  NAME:         blink_row
-//  EXAMPLE:      blink_row(5, 250, 3);
+//  EXAMPLE:      blink_row(3, 250, 3);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
@@ -257,42 +288,56 @@ void blink_column(int column, int ms, int times) {
 }
 
 //  --------------------------------------------------
-//  NAME:         test
-//  EXAMPLE:      test(500);
-//  DEPENDENCIES: blink()
+//  NAME:         turn_off_all_leds
+//  EXAMPLE:      turn_off_all_leds(1000);
+//  DEPENDENCIES: 
 //  --------------------------------------------------
 
-void test(int ms) {
+void turn_off_all_leds(int ms) {
   
-  blink(led_5_1, ms, 1);
-  blink(led_5_3, ms, 1);
-  blink(led_5_5, ms, 1);
-  blink(led_5_7, ms, 1);
-  blink(led_5_9, ms, 1);
+  digitalWrite(led_1_5, LOW);
+  
+  digitalWrite(led_2_4, LOW);
+  digitalWrite(led_2_6, LOW);
+  
+  digitalWrite(led_3_3, LOW);
+  digitalWrite(led_3_5, LOW);
+  digitalWrite(led_3_7, LOW);
 
-  blink(led_4_2, ms, 1);
-  blink(led_4_4, ms, 1);
-  blink(led_4_6, ms, 1);
-  blink(led_4_8, ms, 1);
+  digitalWrite(led_4_2, LOW);
+  digitalWrite(led_4_4, LOW);
+  digitalWrite(led_4_6, LOW);
+  digitalWrite(led_4_8, LOW);
 
-  blink(led_3_3, ms, 1);
-  blink(led_3_5, ms, 1);
-  blink(led_3_7, ms, 1);
+  digitalWrite(led_5_1, LOW);
+  digitalWrite(led_5_3, LOW);
+  digitalWrite(led_5_5, LOW);
+  digitalWrite(led_5_7, LOW);
+  digitalWrite(led_5_9, LOW);
 
-  blink(led_2_4, ms, 1);
-  blink(led_2_6, ms, 1);
-
-  blink(led_1_5, ms, 1);
+  delay(ms);
   
 }
 
 //  --------------------------------------------------
-//  NAME:         all_red
-//  EXAMPLE:      all_red(500, 5);
+//  NAME:         blink_star
+//  EXAMPLE:      blink_star(250, 3);
+//  DEPENDENCIES: blink_led()
+//  --------------------------------------------------
+
+void blink_star(int ms, int times) {
+  
+  blink_led(led_1_5, ms, times);
+  
+}
+
+//  --------------------------------------------------
+//  NAME:         blink_red_leds
+//  EXAMPLE:      blink_red_leds(250, 3);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
-void all_red(int ms, int times) {
+void blink_red_leds(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
     
@@ -321,12 +366,12 @@ void all_red(int ms, int times) {
 }
 
 //  --------------------------------------------------
-//  NAME:         all_green
-//  EXAMPLE:      all_green(500, 5);
+//  NAME:         blink_green_leds
+//  EXAMPLE:      blink_green_leds(250, 3);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
-void all_green(int ms, int times) {
+void blink_green_leds(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
     
@@ -355,12 +400,12 @@ void all_green(int ms, int times) {
 }
 
 //  --------------------------------------------------
-//  NAME:         all_red_green
-//  EXAMPLE:      all_red_green(500, 5);
+//  NAME:         blink_tree_leds
+//  EXAMPLE:      blink_tree_leds(250, 3);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
-void all_red_green(int ms, int times) {
+void blink_tree_leds(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
     
@@ -409,24 +454,31 @@ void all_red_green(int ms, int times) {
 }
 
 //  --------------------------------------------------
-//  NAME:         star
-//  EXAMPLE:      star(500, 5);
-//  DEPENDENCIES: blink()
-//  --------------------------------------------------
-
-void star(int ms, int times) {
-  
-  blink(led_1_5, ms, times);
-  
-}
-
-//  --------------------------------------------------
-//  NAME:         all
-//  EXAMPLE:      all(500, 5);
+//  NAME:         alternate_red_green_leds
+//  EXAMPLE:      alternate_red_green_leds(250, 5);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
-void all(int ms, int times) {
+void alternate_red_green_leds(int ms, int times) {
+
+  for (int i = 0; i < times; i++) {
+
+    blink_red_leds(ms, 1);
+    delay(ms);
+    blink_green_leds(ms, 1);
+    delay(ms);
+
+  }
+
+}
+
+//  --------------------------------------------------
+//  NAME:         blink_all_leds
+//  EXAMPLE:      blink_all_leds(250, 3);
+//  DEPENDENCIES: 
+//  --------------------------------------------------
+
+void blink_all_leds(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
     
@@ -479,155 +531,139 @@ void all(int ms, int times) {
 }
 
 //  --------------------------------------------------
-//  NAME:         all_low
-//  EXAMPLE:      all_low(ms);
-//  DEPENDENCIES: 
+//  NAME:         blink_rows_top_to_bottom
+//  EXAMPLE:      blink_rows_top_to_bottom(250, 1);
+//  DEPENDENCIES: blink_row()
 //  --------------------------------------------------
 
-void all_low(int ms) {
-  
-  digitalWrite(led_1_5, LOW);
-  
-  digitalWrite(led_2_4, LOW);
-  digitalWrite(led_2_6, LOW);
-  
-  digitalWrite(led_3_3, LOW);
-  digitalWrite(led_3_5, LOW);
-  digitalWrite(led_3_7, LOW);
+void blink_rows_top_to_bottom(int ms, int times) {
 
-  digitalWrite(led_4_2, LOW);
-  digitalWrite(led_4_4, LOW);
-  digitalWrite(led_4_6, LOW);
-  digitalWrite(led_4_8, LOW);
+  for (int i = 0; i < times; i++) {
+    
+    blink_row(1, ms, 1);
+    blink_row(2, ms, 1);
+    blink_row(3, ms, 1);
+    blink_row(4, ms, 1);
+    blink_row(5, ms, 1);
 
-  digitalWrite(led_5_1, LOW);
-  digitalWrite(led_5_3, LOW);
-  digitalWrite(led_5_5, LOW);
-  digitalWrite(led_5_7, LOW);
-  digitalWrite(led_5_9, LOW);
-
-  delay(ms);
+  }
   
 }
 
 //  --------------------------------------------------
-//  NAME:         up_to_down
-//  EXAMPLE:      up_to_down(250, 1);
+//  NAME:         blink_rows_bottom_to_top
+//  EXAMPLE:      blink_rows_bottom_to_top(250, 1);
 //  DEPENDENCIES: blink_row()
 //  --------------------------------------------------
 
-void up_to_down(int ms, int times) {
-  
-  blink_row(1, ms, times);
-  blink_row(2, ms, times);
-  blink_row(3, ms, times);
-  blink_row(4, ms, times);
-  blink_row(5, ms, times);
+void blink_rows_bottom_to_top(int ms, int times) {
+
+  for (int i = 0; i < times; i++) {
+
+    blink_row(5, ms, 1);
+    blink_row(4, ms, 1);
+    blink_row(3, ms, 1);
+    blink_row(2, ms, 1);
+    blink_row(1, ms, 1);
+
+  }
   
 }
 
 //  --------------------------------------------------
-//  NAME:         down_to_up
-//  EXAMPLE:      down_to_up(250, 1);
+//  NAME:         bounce_rows_top_to_bottom
+//  EXAMPLE:      bounce_rows_top_to_bottom(250, 1);
 //  DEPENDENCIES: blink_row()
 //  --------------------------------------------------
 
-void down_to_up(int ms, int times) {
-  
-  blink_row(5, ms, times);
-  blink_row(4, ms, times);
-  blink_row(3, ms, times);
-  blink_row(2, ms, times);
-  blink_row(1, ms, times);
+void bounce_rows_top_to_bottom(int ms, int times) {
+
+  for (int i = 0; i < times; i++) {
+    
+    blink_row(1, ms, 1);
+    blink_row(2, ms, 1);
+    blink_row(3, ms, 1);
+    blink_row(4, ms, 1);
+    blink_row(5, ms, 1);
+    blink_row(4, ms, 1);
+    blink_row(3, ms, 1);
+    blink_row(2, ms, 1);
+
+  }
   
 }
 
 //  --------------------------------------------------
-//  NAME:         cascade_up_to_down
-//  EXAMPLE:      cascade_up_to_down(250, 1);
+//  NAME:         bounce_rows_bottom_to_top
+//  EXAMPLE:      bounce_rows_bottom_to_top(250, 1);
 //  DEPENDENCIES: blink_row()
 //  --------------------------------------------------
 
-void cascade_up_to_down(int ms, int times) {
+void bounce_rows_bottom_to_top(int ms, int times) {
   
-  blink_row(1, ms, times);
-  blink_row(2, ms, times);
-  blink_row(3, ms, times);
-  blink_row(4, ms, times);
-  blink_row(5, ms, times);
-  blink_row(4, ms, times);
-  blink_row(3, ms, times);
-  blink_row(2, ms, times);
-  
-}
+  for (int i = 0; i < times; i++) {
+    
+    blink_row(5, ms, 1);
+    blink_row(4, ms, 1);
+    blink_row(3, ms, 1);
+    blink_row(2, ms, 1);
+    blink_row(1, ms, 1);
+    blink_row(2, ms, 1);
+    blink_row(3, ms, 1);
+    blink_row(4, ms, 1);
 
-//  --------------------------------------------------
-//  NAME:         cascade_down_to_up
-//  EXAMPLE:      cascade_down_to_up(250, 1);
-//  DEPENDENCIES: blink_row()
-//  --------------------------------------------------
-
-void cascade_down_to_up(int ms, int times) {
-  
-  blink_row(5, ms, times);
-  blink_row(4, ms, times);
-  blink_row(3, ms, times);
-  blink_row(2, ms, times);
-  blink_row(1, ms, times);
-  blink_row(2, ms, times);
-  blink_row(3, ms, times);
-  blink_row(4, ms, times);
+  }
   
 }
 
 //  --------------------------------------------------
 //  NAME:         drop
 //  EXAMPLE:      drop(250, 1);
-//  DEPENDENCIES: blink()
-//                blink_row()
+//  DEPENDENCIES: blink_led()
+//                turn_off_all_leds()
 //  --------------------------------------------------
 
 void drop(int ms, int times) {
   
-  blink(led_1_5, ms, times);
-  blink(led_3_5, ms, times);
+  blink_led(led_1_5, ms, times);
+  blink_led(led_3_5, ms, times);
   digitalWrite(led_5_5, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
-  blink(led_3_5, ms, times);
+  blink_led(led_1_5, ms, times);
+  blink_led(led_3_5, ms, times);
   digitalWrite(led_5_3, HIGH);
   digitalWrite(led_5_7, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
-  blink(led_3_5, ms, times);
+  blink_led(led_1_5, ms, times);
+  blink_led(led_3_5, ms, times);
   digitalWrite(led_5_1, HIGH);
   digitalWrite(led_5_9, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
-  blink(led_3_5, ms, times);
+  blink_led(led_1_5, ms, times);
+  blink_led(led_3_5, ms, times);
   digitalWrite(led_4_4, HIGH);
   digitalWrite(led_4_6, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
-  blink(led_3_5, ms, times);
+  blink_led(led_1_5, ms, times);
+  blink_led(led_3_5, ms, times);
   digitalWrite(led_4_2, HIGH);
   digitalWrite(led_4_8, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
+  blink_led(led_1_5, ms, times);
   digitalWrite(led_3_5, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
+  blink_led(led_1_5, ms, times);
   digitalWrite(led_3_3, HIGH);
   digitalWrite(led_3_7, HIGH);
   delay(ms*2);
 
-  blink(led_1_5, ms, times);
+  blink_led(led_1_5, ms, times);
   digitalWrite(led_2_4, HIGH);
   digitalWrite(led_2_6, HIGH);
   delay(ms*2);
@@ -635,14 +671,14 @@ void drop(int ms, int times) {
   digitalWrite(led_1_5, HIGH);
   delay(ms*2);
 
-  all_low(ms);
+  turn_off_all_leds(ms);
   delay(ms);
 
 }
 
 //  --------------------------------------------------
 //  NAME:         spiral
-//  EXAMPLE:      spiral(500, 5);
+//  EXAMPLE:      spiral(150, 1);
 //  DEPENDENCIES: 
 //  --------------------------------------------------
 
@@ -741,117 +777,104 @@ void spiral(int ms, int times) {
 }
 
 //  --------------------------------------------------
-//  NAME:         tetris
-//  EXAMPLE:      tetris(500, 5);
-//  DEPENDENCIES: blink()
+//  NAME:         diagonal_cascade
+//  EXAMPLE:      diagonal_cascade(500, 5);
+//  DEPENDENCIES: blink_led()
 //  --------------------------------------------------
 
-void tetris(int ms, int times) {
-  
-  blink(led_1_5, ms, 1);
-  blink(led_2_6, ms, 1);
-  blink(led_3_7, ms, 1);
-  blink(led_4_8, ms, 1);
-  digitalWrite(led_5_9, HIGH);
-  delay(ms);
+void diagonal_cascade(int ms, int times) {
 
-  blink(led_2_4, ms, 1);
-  blink(led_3_5, ms, 1);
-  blink(led_4_6, ms, 1);
-  digitalWrite(led_5_7, HIGH);
-  delay(ms);
-
-  blink(led_3_3, ms, 1);
-  blink(led_4_4, ms, 1);
-  digitalWrite(led_5_5, HIGH);
-  delay(ms);
-
-  blink(led_4_2, ms, 1);
-  digitalWrite(led_5_3, HIGH);
-  delay(ms);
-
-  digitalWrite(led_5_1, HIGH);
-  delay(ms);
-
-
-
-  blink(led_1_5, ms, 1);
-  blink(led_2_6, ms, 1);
-  blink(led_3_7, ms, 1);
-  digitalWrite(led_4_8, HIGH);
-  delay(ms);
-
-  blink(led_2_4, ms, 1);
-  blink(led_3_5, ms, 1);
-  digitalWrite(led_4_6, HIGH);
-  delay(ms);
+  for (int i = 0; i < times; i++) {
     
-  blink(led_3_3, ms, 1);
-  digitalWrite(led_4_4, HIGH);
-  delay(ms);
+    blink_led(led_1_5, ms, 1);
+    blink_led(led_2_6, ms, 1);
+    blink_led(led_3_7, ms, 1);
+    blink_led(led_4_8, ms, 1);
+    digitalWrite(led_5_9, HIGH);
+    delay(ms);
 
-  digitalWrite(led_4_2, HIGH);
-  delay(ms);
+    blink_led(led_2_4, ms, 1);
+    blink_led(led_3_5, ms, 1);
+    blink_led(led_4_6, ms, 1);
+    digitalWrite(led_5_7, HIGH);
+    delay(ms);
 
+    blink_led(led_3_3, ms, 1);
+    blink_led(led_4_4, ms, 1);
+    digitalWrite(led_5_5, HIGH);
+    delay(ms);
+
+    blink_led(led_4_2, ms, 1);
+    digitalWrite(led_5_3, HIGH);
+    delay(ms);
+
+    digitalWrite(led_5_1, HIGH);
+    delay(ms);
+
+    delay(ms);
+
+    blink_led(led_1_5, ms, 1);
+    blink_led(led_2_6, ms, 1);
+    blink_led(led_3_7, ms, 1);
+    digitalWrite(led_4_8, HIGH);
+    delay(ms);
+
+    blink_led(led_2_4, ms, 1);
+    blink_led(led_3_5, ms, 1);
+    digitalWrite(led_4_6, HIGH);
+    delay(ms);
     
+    blink_led(led_3_3, ms, 1);
+    digitalWrite(led_4_4, HIGH);
+    delay(ms);
+
+    digitalWrite(led_4_2, HIGH);
+    delay(ms);
+
+    delay(ms);
+
+    blink_led(led_1_5, ms, 1);
+    blink_led(led_2_6, ms, 1);
+    digitalWrite(led_3_7, HIGH);
+    delay(ms);
     
-  blink(led_1_5, ms, 1);
-  blink(led_2_6, ms, 1);
-  digitalWrite(led_3_7, HIGH);
-  delay(ms);
-    
-  blink(led_2_4, ms, 1);
-  digitalWrite(led_3_5, HIGH);
-  delay(ms);
+    blink_led(led_2_4, ms, 1);
+    digitalWrite(led_3_5, HIGH);
+    delay(ms);
 
-  digitalWrite(led_3_3, HIGH);
-  delay(ms);
+    digitalWrite(led_3_3, HIGH);
+    delay(ms);
 
+    delay(ms);
 
+    blink_led(led_1_5, ms, 1);
+    digitalWrite(led_2_6, HIGH);
+    delay(ms);
 
-  blink(led_1_5, ms, 1);
-  digitalWrite(led_2_6, HIGH);
-  delay(ms);
+    delay(ms);
 
-    
-    
-  digitalWrite(led_2_4, HIGH);
-  delay(ms);
+    digitalWrite(led_2_4, HIGH);
+    delay(ms);
 
+    delay(ms);
 
-    
-  digitalWrite(led_1_5, HIGH);
-  delay(ms);
+    digitalWrite(led_1_5, HIGH);
+    delay(ms);
+
+    delay(ms);
+
+    turn_off_all_leds(ms);
+
+  }
   
 }
 
 //  --------------------------------------------------
-//  MERRY CHRISTMAS
+//  MY CHRISTMAS
 //  --------------------------------------------------
 
 void loop() {
 
-  int ms = 300;
   
-  all(ms, 5);
-
-  for (int i = 0; i < 10; i++) {
-    
-    int ms = 150;
-    
-    all_green(ms, 1);
-    delay(ms);
-    all_red(ms, 1);
-    delay(ms);
-
-  }
-  
-  for (int i = 0; i < 10; i++) {
-    up_to_down(50, 1);
-  }
-
-  for (int i = 0; i < 10; i++) {
-    cascade_up_to_down(50, 1);
-  }
 
 }
