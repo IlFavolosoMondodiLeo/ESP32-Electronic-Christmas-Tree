@@ -75,6 +75,30 @@ void test_leds(int ms) {
 }
 
 //  --------------------------------------------------
+//  NAME:         led_on
+//  EXAMPLE:      led_on(led_1_5);
+//  DEPENDENCIES: 
+//  --------------------------------------------------
+
+void led_on(int pin) {
+
+  digitalWrite(pin, HIGH);
+
+}
+
+//  --------------------------------------------------
+//  NAME:         led_off
+//  EXAMPLE:      led_off(led_1_5);
+//  DEPENDENCIES: 
+//  --------------------------------------------------
+
+void led_off(int pin) {
+
+  digitalWrite(pin, LOW);
+
+}
+
+//  --------------------------------------------------
 //  NAME:         blink_led
 //  EXAMPLE:      blink_led(led_1_5, 250, 10);
 //  DEPENDENCIES: 
@@ -1069,6 +1093,46 @@ void diagonal_cascade(int ms, int times) {
 
 void loop() {
 
-  
+  turn_off_all_leds(1500);
+  blink_star(350, 2);
+  turn_off_all_leds(700);
+  spiral(180, 2);
+  blink_red_leds(400, 3);
+  blink_green_leds(400, 3);
+  alternate_red_green_leds(300, 5);
+  turn_off_all_leds(1000);
+  bounce_columns_left_to_right(180, 3);
+  bounce_rows_top_to_bottom(220, 3);
+  diagonal_cascade(180, 2);
+  turn_off_all_leds(600);
+  drop(200, 2);
+  blink_star(150, 5);
+  turn_off_all_leds(1200);
+  spiral(100, 3);
+  toggle_all_leds(350, 5);
+  blink_red_leds(180, 5);
+  blink_green_leds(180, 5);
+  alternate_red_green_leds(120, 8);
+  turn_off_all_leds(700);
+  blink_columns_left_to_right(120, 3);
+  blink_columns_right_to_left(120, 3);
+  bounce_columns_right_to_left(100, 3);
+  bounce_rows_bottom_to_top(130, 3);
+  diagonal_cascade(100, 3);
+  turn_off_all_leds(1000);
+  drop(120, 3);
+  spiral(75, 2);
+  blink_tree_leds(300, 4);
+  turn_off_all_leds(500);
+  blink_all_leds(250, 3);
+  turn_off_all_leds(300);
+  blink_all_leds(150, 5);
+  turn_off_all_leds(200);
+  blink_all_leds(80, 8);
+  turn_off_all_leds(1800);
+  blink_star(300, 3);
+  blink_tree_leds(180, 5);
+  blink_all_leds(100, 10);
+  turn_off_all_leds(2500);
 
 }
