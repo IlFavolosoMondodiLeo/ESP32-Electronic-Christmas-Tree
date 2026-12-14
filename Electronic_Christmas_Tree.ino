@@ -617,6 +617,117 @@ void bounce_rows_bottom_to_top(int ms, int times) {
 }
 
 //  --------------------------------------------------
+//  NAME:         blink_columns_left_to_right
+//  EXAMPLE:      blink_columns_left_to_right(250, 1);
+//  DEPENDENCIES: blink_column()
+//  --------------------------------------------------
+
+void blink_columns_left_to_right(int ms, int times) {
+
+  for (int i = 0; i < times; i++) {
+    
+    blink_column(1, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(5, ms, 1);
+	blink_column(6, ms, 1);
+	blink_column(7, ms, 1);
+	blink_column(8, ms, 1);
+	blink_column(9, ms, 1);
+
+  }
+  
+}
+
+//  --------------------------------------------------
+//  NAME:         blink_columns_right_to_left
+//  EXAMPLE:      blink_columns_right_to_left(250, 1);
+//  DEPENDENCIES: blink_column()
+//  --------------------------------------------------
+
+void blink_columns_right_to_left(int ms, int times) {
+
+  for (int i = 0; i < times; i++) {
+
+    blink_column(9, ms, 1);
+	blink_column(8, ms, 1);
+	blink_column(7, ms, 1);
+	blink_column(6, ms, 1);
+	blink_column(5, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(1, ms, 1);
+
+  }
+  
+}
+
+//  --------------------------------------------------
+//  NAME:         bounce_columns_left_to_right
+//  EXAMPLE:      bounce_columns_left_to_right(250, 1);
+//  DEPENDENCIES: blink_column()
+//  --------------------------------------------------
+
+void bounce_columns_left_to_right(int ms, int times) {
+
+  for (int i = 0; i < times; i++) {
+    
+    blink_column(1, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(5, ms, 1);
+	blink_column(6, ms, 1);
+	blink_column(7, ms, 1);
+	blink_column(8, ms, 1);
+	blink_column(9, ms, 1);
+	blink_column(8, ms, 1);
+	blink_column(7, ms, 1);
+	blink_column(6, ms, 1);
+	blink_column(5, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(2, ms, 1);
+
+  }
+  
+}
+
+//  --------------------------------------------------
+//  NAME:         bounce_columns_right_to_left
+//  EXAMPLE:      bounce_columns_right_to_left(250, 1);
+//  DEPENDENCIES: blink_column()
+//  --------------------------------------------------
+
+void bounce_columns_right_to_left(int ms, int times) {
+  
+  for (int i = 0; i < times; i++) {
+    
+    blink_column(9, ms, 1);
+	blink_column(8, ms, 1);
+	blink_column(7, ms, 1);
+	blink_column(6, ms, 1);
+	blink_column(5, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(1, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(4, ms, 1);
+	blink_column(5, ms, 1);
+	blink_column(6, ms, 1);
+	blink_column(7, ms, 1);
+	blink_column(8, ms, 1);
+	blink_column(9, ms, 1);
+
+  }
+  
+}
+
+//  --------------------------------------------------
 //  NAME:         drop
 //  EXAMPLE:      drop(250, 1);
 //  DEPENDENCIES: blink_led()
