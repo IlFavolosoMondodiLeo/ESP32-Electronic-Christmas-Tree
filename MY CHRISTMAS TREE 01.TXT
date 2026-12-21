@@ -1,0 +1,22 @@
+  blink_all_leds(250, 5);
+  alternate_red_green_leds(125, 5);
+  turn_off_all_leds(125);
+  blink_rows_bottom_to_top(25, 10);
+  blink_columns_right_to_left(25, 10);
+  blink_rows_top_to_bottom(25, 10);
+  blink_columns_left_to_right(25, 10);
+  spiral(100, 1);
+  blink_tree_leds(250, 3);
+
+  for (int ms = 250; ms >= 25; ms -= 25) {
+
+    blink_all_leds(ms, 1);
+
+  }
+
+  drop(125, 1);
+  diagonal_cascade(125, 1);
+  bounce_rows_bottom_to_top(25, 10);
+  bounce_columns_right_to_left(25, 10);
+  bounce_rows_top_to_bottom(25, 10);
+  bounce_columns_left_to_right(25, 10);
