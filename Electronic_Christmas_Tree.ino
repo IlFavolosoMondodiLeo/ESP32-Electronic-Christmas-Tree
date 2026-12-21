@@ -726,17 +726,17 @@ void bounce_rows_bottom_to_top(int ms, int times) {
 
 void blink_columns_left_to_right(int ms, int times) {
 
-  for (int i = 0; i < times; i++) {
+    for (int i = 0; i < times; i++) {
 
-    blink_column(1, ms, 1);
-    blink_column(2, ms, 1);
-    blink_column(3, ms, 1);
-    blink_column(4, ms, 1);
-    blink_column(5, ms, 1);
-    blink_column(6, ms, 1);
-    blink_column(7, ms, 1);
-    blink_column(8, ms, 1);
     blink_column(9, ms, 1);
+    blink_column(8, ms, 1);
+    blink_column(7, ms, 1);
+    blink_column(6, ms, 1);
+    blink_column(5, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(1, ms, 1);
 
   }
 
@@ -752,15 +752,15 @@ void blink_columns_right_to_left(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
 
-    blink_column(9, ms, 1);
-    blink_column(8, ms, 1);
-    blink_column(7, ms, 1);
-    blink_column(6, ms, 1);
-    blink_column(5, ms, 1);
-    blink_column(4, ms, 1);
-    blink_column(3, ms, 1);
-    blink_column(2, ms, 1);
     blink_column(1, ms, 1);
+    blink_column(2, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(5, ms, 1);
+    blink_column(6, ms, 1);
+    blink_column(7, ms, 1);
+    blink_column(8, ms, 1);
+    blink_column(9, ms, 1);
 
   }
 
@@ -776,6 +776,14 @@ void bounce_columns_left_to_right(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
 
+    blink_column(9, ms, 1);
+    blink_column(8, ms, 1);
+    blink_column(7, ms, 1);
+    blink_column(6, ms, 1);
+    blink_column(5, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(2, ms, 1);
     blink_column(1, ms, 1);
     blink_column(2, ms, 1);
     blink_column(3, ms, 1);
@@ -785,13 +793,6 @@ void bounce_columns_left_to_right(int ms, int times) {
     blink_column(7, ms, 1);
     blink_column(8, ms, 1);
     blink_column(9, ms, 1);
-    blink_column(8, ms, 1);
-    blink_column(7, ms, 1);
-    blink_column(6, ms, 1);
-    blink_column(5, ms, 1);
-    blink_column(4, ms, 1);
-    blink_column(3, ms, 1);
-    blink_column(2, ms, 1);
 
   }
 
@@ -807,14 +808,6 @@ void bounce_columns_right_to_left(int ms, int times) {
 
   for (int i = 0; i < times; i++) {
 
-    blink_column(9, ms, 1);
-    blink_column(8, ms, 1);
-    blink_column(7, ms, 1);
-    blink_column(6, ms, 1);
-    blink_column(5, ms, 1);
-    blink_column(4, ms, 1);
-    blink_column(3, ms, 1);
-    blink_column(2, ms, 1);
     blink_column(1, ms, 1);
     blink_column(2, ms, 1);
     blink_column(3, ms, 1);
@@ -824,6 +817,13 @@ void bounce_columns_right_to_left(int ms, int times) {
     blink_column(7, ms, 1);
     blink_column(8, ms, 1);
     blink_column(9, ms, 1);
+    blink_column(8, ms, 1);
+    blink_column(7, ms, 1);
+    blink_column(6, ms, 1);
+    blink_column(5, ms, 1);
+    blink_column(4, ms, 1);
+    blink_column(3, ms, 1);
+    blink_column(2, ms, 1);
 
   }
 
@@ -1094,20 +1094,26 @@ void diagonal_cascade(int ms, int times) {
 void loop() {
 
   blink_all_leds(250, 5);
-  alternate_red_green_leds(250, 5);
-
-  for (int ms = 250; ms >= 25; ms -= 25) {
-
-    blink_rows_top_to_bottom(ms, 1);
-
-  }
-
-  for (int ms = 250; ms >= 25; ms -= 25) {
-
-    spiral(ms, 1);
-
-  }
-
+  alternate_red_green_leds(125, 5);
+  turn_off_all_leds(125);
+  blink_rows_bottom_to_top(25, 10);
+  blink_columns_right_to_left(25, 10);
+  blink_rows_top_to_bottom(25, 10);
+  blink_columns_left_to_right(25, 10);
+  spiral(100, 1);
   blink_tree_leds(250, 3);
+
+  for (int ms = 250; ms >= 25; ms -= 25) {
+
+    blink_all_leds(ms, 1);
+
+  }
+
+  drop(125, 1);
+  diagonal_cascade(125, 1);
+  bounce_rows_bottom_to_top(25, 10);
+  bounce_columns_right_to_left(25, 10);
+  bounce_rows_top_to_bottom(25, 10);
+  bounce_columns_left_to_right(25, 10);
 
 }
