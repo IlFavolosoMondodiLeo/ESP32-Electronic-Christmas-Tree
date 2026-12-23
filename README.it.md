@@ -6,8 +6,8 @@
 
 Un quadro natalizio che prende vita grazie a 15 LED programmabili.
 
-[![Italiano](https://img.shields.io/badge/Italiano-README-009246?style=for-the-badge)](./README.md)
-[![English](https://img.shields.io/badge/English-README-1D4ED8?style=for-the-badge)](./README_EN.md)
+[![Italiano](https://img.shields.io/badge/Italiano-README-009246?style=for-the-badge)](./README.it.md)
+[![English](https://img.shields.io/badge/English-README-1D4ED8?style=for-the-badge)](./README.md)
 
 ![Version: 1.0](https://img.shields.io/badge/Version-1.0-B91C1C?style=for-the-badge) ![Board: ESP32 DEVKIT V1](https://img.shields.io/badge/Board-ESP32%20DEVKIT%20V1-E7352C?style=for-the-badge&logo=espressif&logoColor=white) ![Arduino IDE: 2.3.11](https://img.shields.io/badge/Arduino%20IDE-2.3.11-00979D?style=for-the-badge&logo=arduino&logoColor=white) ![Language: Arduino C++](https://img.shields.io/badge/Language-Arduino%20C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 
